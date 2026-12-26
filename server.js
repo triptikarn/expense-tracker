@@ -17,6 +17,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/expenses', expenseRoutes);
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API route not found' });
+});
+
 // Frontend (vanilla HTML/CSS/JS in ./public)
 app.use(express.static(path.join(__dirname, 'public')));
 
